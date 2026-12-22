@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>聖品傢俱｜我家也要這樣</title>
+<title>OBIS 歐必斯｜全屋系統櫃估價</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#fbf9f6;--ink:#231d17;--soft:#6b5f52;--line:#e7dfd3;--wood:#8a5a35;--tan:#f2e6d8;--ok:#2f7d4f;--lg:#06a74b}
@@ -11,47 +11,63 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans TC',system-ui,sans-serif}
 button{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--wood);outline-offset:2px}
-.app{max-width:520px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;background:var(--bg)}
+.app{max-width:520px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column}
 .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));background:#fff;border-bottom:1px solid var(--line)}
-.bar b{flex:1;font-size:17px}
+.bar b{flex:1;font-size:17px}.bar small{color:var(--soft);font-size:12px}
 .bar .back{border:0;background:none;font-size:26px;width:40px;height:40px;color:var(--ink)}
 .steps{display:flex;gap:4px;padding:0 14px 10px;background:#fff;border-bottom:1px solid var(--line)}
 .steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--wood)}
 .body{flex:1;padding:16px}
-.foot{position:sticky;bottom:0;padding:12px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:flex;gap:10px}
-.cta{flex:1;border:0;border-radius:14px;background:var(--wood);color:#fff;font-weight:700;min-height:52px;font-size:16px}
-.cta.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line);flex:.6}
+.foot{position:sticky;bottom:0;padding:12px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.foot .sum{flex:1;font-size:13px;color:var(--soft);line-height:1.3}.foot .sum b{display:block;font-size:19px;color:var(--ink)}
+.cta{flex:1;border:0;border-radius:14px;background:var(--wood);color:#fff;font-weight:700;min-height:52px;font-size:16px;padding:0 14px}
+.cta.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .cta.line{background:var(--lg)}
 .cta:disabled{opacity:.45;cursor:default}
-h1{font-size:26px;line-height:1.2;margin:6px 0 8px}
-h2{font-size:20px;line-height:1.25;margin:18px 0 8px}
+h1{font-size:25px;line-height:1.2;margin:4px 0 8px}
+h2{font-size:19px;line-height:1.25;margin:20px 0 8px}
 p{margin:0 0 10px;color:var(--soft)}
-.img{width:100%;border-radius:14px;display:block;object-fit:cover;background:#e9e2d7}
-.tag{display:inline-block;font-size:13px;background:var(--tan);color:#6a4325;border-radius:99px;padding:2px 10px;margin:0 6px 6px 0}
+.img{width:100%;border-radius:14px;display:block;object-fit:cover;background:#ece6dc}
 .note{font-size:13px;color:#8b7f72;margin:8px 0 0}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
 .row:last-child{border-bottom:0}.row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-.big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
-.tabs{display:flex;gap:6px;margin:0 0 12px}
-.tabs button,.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:46px;color:var(--ink);padding:8px 10px;text-align:left}
-.tabs button{flex:1;text-align:center}
-.tabs button[aria-pressed=true],.opt[aria-pressed=true]{border-color:var(--wood);background:var(--tan);font-weight:700}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.pk{width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;color:var(--ink);display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.pk[aria-pressed=true]{border-color:var(--wood);background:var(--tan)}
+.pk b{font-size:18px}.pk .pr{font-size:20px;font-weight:700;color:var(--wood);white-space:nowrap}
+.pk small{grid-column:1/-1;color:var(--soft);font-size:14px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.it{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.it img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f1ede6;display:block}
+.it div{padding:8px 10px;font-size:13px;color:var(--soft)}.it b{display:block;color:var(--ink);font-size:15px}
+.it.wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button,.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:44px;color:var(--ink);padding:8px 12px;text-align:left}
+.chips button[aria-pressed=true],.opt[aria-pressed=true]{border-color:var(--wood);background:var(--tan);font-weight:700}
 .opt b{display:block;font-size:15px}.opt small{color:var(--soft);font-size:13px;font-weight:400}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
-textarea{min-height:84px;resize:vertical}
+input[readonly]{background:#f4f0ea;color:var(--soft)}
+textarea{min-height:80px;resize:vertical}
+.check{display:flex;gap:10px;align-items:center;margin:12px 0 0;color:var(--ink);font-size:15px}
+.check input{width:22px;min-height:22px;height:22px;accent-color:var(--wood)}
+.line-item{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.line-item:last-child{border-bottom:0}
+.line-item b{font-size:15px}.line-item small{display:block;color:var(--soft);font-size:13px}
+.line-item .x{border:0;background:none;color:#a1361f;min-height:40px;width:40px;font-size:20px}
 .banner{background:#e8f4ec;color:#1f5c38;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ba figure{margin:0}.ba figcaption{font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
-.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:26px 14px;background:#fff;color:var(--soft);cursor:pointer}
+.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:24px 14px;background:#fff;color:var(--soft);cursor:pointer}
 .drop b{color:var(--ink)}
 .ok{text-align:center;padding:24px 6px}
 .ok .c{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;font-size:38px;display:grid;place-items:center;margin:0 auto 12px}
 pre.msg{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.6 'Noto Sans TC',sans-serif;text-align:left}
-.err{color:#a1361f;font-size:14px;margin-top:6px}
+.err{color:#a1361f;font-size:14px;margin-top:6px;min-height:1em}
 .trial{background:#fff4d6;color:#6b4c00;font-size:13px;text-align:center;padding:6px 12px}
+.est{background:var(--tan);border-radius:12px;padding:10px 12px;margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 </style>
 </head>
 <body>
@@ -59,102 +75,124 @@ pre.msg{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 {
-// ===== 設定 =====
-const LIFF_ID = '2013362117-EyXGdtEy';          // LINE Developers 建好 LIFF 後填入，例如 '2013xxxxxx-AbCdEfGh'
-const TRIAL = true;            // 試用期：頁首顯示「試用版・價格為範例」
-// 板材每平方公尺單價（範例價，換成聖品實際價目）
-const G={E1:{n:'E1 標準',p:1800},E0:{n:'E0 環保',p:2400},ENF:{n:'ENF 頂級',p:3000}};
-const HINGE=350, LABOR_PER_M=2500, DOOR_W=0.5, SHELF_GAP=0.4;
-// 樣品屋（範例，換成阿寧家實際清單）
-const CASE={title:'兩房一廳 · 全屋不到 50 萬',ping:22,style:'侘寂原木',days:30,
- items:[['客廳電視櫃 240cm',38000],['玄關鞋櫃 120cm',22000],['主臥衣櫃 300cm',68000],['次臥衣櫃＋書桌',52000],['廚房上下櫃 330cm',96000],['布沙發三人座',29000],['餐桌椅組',18000],['窗簾全室',26000],['燈具全室',32000]]};
-const STYLES=[['白門＋木紋層架','落地櫃'],['全木紋門板','落地櫃'],['灰玻璃門','落地櫃']];
-// =================
+// ===== 設定（依官網 2026-12-22）=====
+const LIFF_ID = '2013362117-EyXGdtEy';
+const TRIAL = true; // 頁首顯示試用提示
+// 套餐：https://www.obis.com.tw/pages/package
+const PKGS=[
+ {k:'1',n:'一房五件組',p:98000,q:{wardrobe:1,desk:1,tv:1,shoe:1,headboard:1}},
+ {k:'2',n:'兩房七件組',p:158000,q:{wardrobe:2,desk:2,tv:1,shoe:1,headboard:1}},
+ {k:'3',n:'三房九件組',p:198000,q:{wardrobe:3,desk:3,tv:1,shoe:1,headboard:1}}];
+const PITEMS={wardrobe:['衣櫃','1500 × 600 × 2400 mm','每件含掛衣桿 4 支'],desk:['雙抽書桌','900 × 600 × 780 mm','含抽屜 2 個、緩衝三節軌'],tv:['電視櫃','1800 × 350 × 430 mm','活動層板 1 片'],shoe:['鞋櫃','900 × 400 × 2400 mm','上固定層板 2、下活動層板 3'],headboard:['床頭板','3000 × 50 × 1000 mm','各套餐均為 1 片']};
+// 快速估價：https://www.obis.com.tw/pages/6b24d8c3353164ebd5488bac
+const RATE=7990, PUSH=250, SPACING=45, SLOPE=10, DRAWER=2500;
+const TYPES={
+ wardrobe:{n:'開門衣櫃',min:170,max:240,h:240,d:60,push:true},
+ tall:{n:'收納高櫃',min:170,max:240,h:240,d:40,push:true},
+ low:{n:'收納矮櫃',min:45,max:120,h:80,d:40},
+ wall:{n:'收納吊櫃',min:20,max:120,h:60,d:35,noDrawer:true},
+ shoeTall:{n:'鞋櫃高櫃',min:170,max:240,h:240,d:40,push:true},
+ shoeLow:{n:'鞋櫃矮櫃',min:75,max:90,h:80,d:40},
+ tv:{n:'電視櫃',min:30,max:50,h:43,d:35}};
+const SHOP={name:'OBIS 歐必斯',addr:'新北市林口區中山路 539 之 3 號',tel:'02-6604-2699'};
+// ====================================
 
-const q=new URLSearchParams(location.search);
-const ref=(q.get('ref')||'').replace(/[^\w\u4e00-\u9fff-]/g,'').slice(0,30);
-let st={s:0,tab:0,style:0,photo:'',w:'3.2',h:'2.6',d:'0.6',g:'E1',name:'',phone:'',area:'',ping:'',when:'',pay:'bank',n:24,memo:'',sent:0,msg:''};
+const qs=new URLSearchParams(location.search);
+const ref=(qs.get('ref')||'').replace(/[^\w\u4e00-\u9fff-]/g,'').slice(0,30);
+let st={s:0,pkg:'',photo:'',t:'wardrobe',w:'',h:'240',q:'1',hd:false,dr:'0',items:[],name:'',phone:'',when:'',area:'',layout:'',inst:false,memo:'',sent:0,msg:''};
 let who='',inLine=false,canSend=false;
-const app=document.getElementById('app');
+const app=document.getElementById('app'),$=i=>document.getElementById(i);
 const nt=v=>'NT$ '+Math.round(v).toLocaleString('zh-TW');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sum=CASE.items.reduce((a,c)=>a+c[1],0);
-function quote(){const w=+st.w||0,h=+st.h||0,d=+st.d||0,sh=Math.max(1,Math.round(h/SHELF_GAP));
- const area=2*w*h+2*h*d+sh*w*d,board=area*G[st.g].p,doors=Math.max(1,Math.ceil(w/DOOR_W)),hw=doors*HINGE,lab=w*LABOR_PER_M;
- return{area,board,doors,hw,lab,total:board+hw+lab}}
-const TITLES=['樣品屋','這間怎麼做的','貼到我家','即時估價','預約免費丈量','完成'];
-function head(){return`${TRIAL?'<div class="trial">試用版・價格為範例，以丈量後報價為準</div>':''}<div class="bar">${st.s&&st.s<5?'<button class="back" data-go="-1" aria-label="上一步">‹</button>':''}<b>${TITLES[st.s]}</b></div><div class="steps">${[0,1,2,3,4].map(i=>`<i class="${i<=st.s?'on':''}"></i>`).join('')}</div>`}
+function calc(v){const T=TYPES[v.t],w=+v.w,h=+v.h,q=+v.q||0;if(!(w>0&&h>0&&q>0))return null;
+ const area=w*h/10000*q,base=Math.round(area*RATE),per=Math.max(1,Math.floor(w/SPACING));
+ const mode=v.hd?(T.push?'push':'slope'):'normal';
+ const handle=mode=='push'?per*q*PUSH:mode=='slope'?Math.round(w*q*SLOPE):0;
+ const drawers=T.noDrawer?0:(+v.dr||0)*q,dp=drawers*DRAWER;
+ return{area,base,per,mode,handle,drawers,dp,total:base+handle+dp}}
+function hErr(v){const T=TYPES[v.t],h=+v.h;return(h<T.min||h>T.max)?`${T.n}高度要在 ${T.min}–${T.max} cm`:''}
+const pkg=()=>PKGS.find(p=>p.k==st.pkg);
+function grand(){return(pkg()?.p||0)+st.items.reduce((a,i)=>a+calc(i).total,0)}
+function desc(i){const T=TYPES[i.t],c=calc(i);return`${T.n} 寬${i.w}×高${i.h}×深${T.d} cm × ${i.q}座${c.mode=='push'?'、按壓式把手 '+c.per*i.q+' 支':c.mode=='slope'?'、斜切免拉手':''}${c.drawers?'、抽屜 '+c.drawers+' 個':''}`}
+const TITLES=['全屋系統櫃套餐','貼到我家','快速估價','預約免費丈量','完成'];
+function head(){return`${TRIAL?'<div class="trial">試用版・網頁價格為活動起價，以丈量後正式報價為準</div>':''}<div class="bar">${st.s&&st.s<4?'<button class="back" data-go="-1" aria-label="上一步">‹</button>':''}<b>${TITLES[st.s]}</b><small>OBIS × 尚品宅配</small></div><div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=st.s?'on':''}"></i>`).join('')}</div>`}
+function footSum(btn){const g=grand();return`<div class="foot"><div class="sum">目前預估<b>${g?nt(g):'—'}</b></div>${btn}</div>`}
 const V=[
-()=>`<div class="body">${who||ref?`<div class="banner">${who?esc(who)+'，':''}歡迎！${ref?'你是從 '+esc(ref)+' 的分享來的':''}</div>`:''}
-<img class="img" src="img/3-cabinet.jpg" alt="落地系統櫃，白色門板加木紋開放層架" style="aspect-ratio:4/3">
-<h1>${CASE.title}</h1><span class="tag">${CASE.ping} 坪</span><span class="tag">${CASE.style}</span><span class="tag">工期約 ${CASE.days} 天</span>
-<div class="card" style="margin-top:6px"><div class="row"><span>全屋總價（含安裝）</span><span class="big">${nt(sum)}</span></div><div class="row"><span>品項</span><span>${CASE.items.length} 項</span></div></div>
-<p>聖品傢俱全屋訂製：工廠集中排版裁切，同樣質感，價格壓到最低。</p></div>
-<div class="foot"><button class="cta" data-go="1">我家也要這樣</button></div>`,
-()=>`<div class="body"><div class="tabs" role="group" aria-label="圖面">${['彩平圖','3D','品項清單'].map((x,i)=>`<button data-tab="${i}" aria-pressed="${st.tab==i}">${x}</button>`).join('')}</div>
-${st.tab==0?'<img class="img" src="img/4-floorplan.jpg" alt="全屋俯視彩平圖，侘寂原木風"><p class="note">浴室、廚房、餐廳、客廳、主臥室同一個色系。</p>':''}
-${st.tab==1?'<img class="img" src="img/3-cabinet.jpg" alt="客廳落地系統櫃 3D"><p class="note">白門＋木紋開放層架，落地到天花。</p>':''}
-${st.tab==2?`<div class="card">${CASE.items.map(c=>`<div class="row"><span>${c[0]}</span><span>${nt(c[1])}</span></div>`).join('')}<div class="row"><b>合計</b><b>${nt(sum)}</b></div></div>`:''}
-</div><div class="foot"><button class="cta" data-go="1">拍我家，看放進去的樣子</button></div>`,
-()=>`<div class="body"><p>上傳一張你家要做櫃子的牆面照片，設計師會用 AI 幫你清空房間、貼上選的櫃子，在 LINE 回傳模擬圖給你。</p>
-${st.photo?`<img class="img" src="${st.photo}" alt="你上傳的照片" style="max-height:320px"><button class="opt" style="margin-top:8px;width:100%" data-clear>換一張</button>`:'<label class="drop" for="file"><span><b>選擇或拍一張照片</b><br>牆面拍完整、光線亮一點最好</span></label>'}
+()=>{const P=pkg();return`<div class="body">${who||ref?`<div class="banner">${who?esc(who)+'，':''}歡迎！${ref?'你是從 '+esc(ref)+' 的分享來的':''}</div>`:''}
+<h1>家的收納，從這裡開始</h1><p>從一房到三房，依預算挑選基本收納組合。SUNPINA 尚品宅配台灣指定代理，OBIS 歐必斯在地丈量、安裝與售後。</p>
+${PKGS.map(p=>`<button class="pk" data-pkg="${p.k}" aria-pressed="${st.pkg==p.k}"><b>${p.n}</b><span class="pr">${nt(p.p)} 起</span><small>衣櫃 ${p.q.wardrobe}・雙抽書桌 ${p.q.desk}・電視櫃 1・鞋櫃 1・床頭板 1</small></button>`).join('')}
+<button class="pk" data-pkg="" aria-pressed="${st.pkg===''&&st.s0}"><b>不選套餐</b><span class="pr" style="font-size:15px">自己配櫃子</span><small>直接用快速估價，依尺寸計算</small></button>
+<h2>${P?P.n+' 內容':'五大基本品項'}</h2><div class="items">${Object.entries(PITEMS).map(([k,v],i)=>`<div class="it${k=='headboard'?' wide':''}"><img src="img/${k}.jpg" alt="${v[0]}渲染示意" loading="lazy"><div><b>${v[0]}${P?' × '+P.q[k]:''}</b>${v[1]}<br>${v[2]}</div></div>`).join('')}</div>
+<p class="note">尺寸為寬 × 深 × 高。圖片為渲染示意，實際色澤依實體色板為準。基本拉手（下延伸、45° 斜切）、櫃體 25 款與櫃門 28 款指定色卡。尺寸縮小不減價；超出尺寸、變更品項或加抽屜、燈帶、見光板等另行報價。</p></div>
+<div class="foot"><button class="cta" data-go="1">${P?'選 '+P.n+'，下一步':st.s0?'不選套餐，下一步':'先選一組，或選「不選套餐」'}</button></div>`},
+()=>`<div class="body"><p>拍一張要做櫃子的牆面，設計師會用 AI 清空房間、放上櫃子，在 LINE 回傳模擬圖。</p>
+${st.photo?`<img class="img" src="${st.photo}" alt="你上傳的照片" style="max-height:300px"><button class="opt" style="margin-top:8px;width:100%" data-clear>換一張</button>`:'<label class="drop" for="file"><span><b>選擇或拍一張照片</b><br>牆面拍完整、光線亮一點最好</span></label>'}
 <input id="file" type="file" accept="image/*" hidden>
-<h2>想要哪一款</h2><div class="three">${STYLES.map((x,i)=>`<button class="opt" data-style="${i}" aria-pressed="${st.style==i}"><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div>
-<h2>實際做出來像這樣</h2><div class="ba"><figure><img class="img" src="img/1-original.jpg" alt="改造前：堆滿家具的房間" style="aspect-ratio:1"><figcaption>原始照片</figcaption></figure><figure><img class="img" src="img/3-cabinet.jpg" alt="改造後：左牆貼上落地系統櫃" style="aspect-ratio:1"><figcaption>AI 清空＋貼上櫃子</figcaption></figure></div>
-<p class="note">照片只在你的手機上，送出預約後請在聊天室傳給我們。</p></div>
-<div class="foot"><button class="cta" data-go="1">${st.photo?'下一步：估價':'先跳過，直接估價'}</button></div>`,
-()=>{const r=quote();return`<div class="body"><div class="card"><b>${STYLES[st.style][0]}</b><br><small style="color:var(--soft)">輸入要做櫃子的牆面尺寸</small></div>
-<div class="three"><div><label for="w">寬（公尺）</label><input id="w" type="number" step="0.1" min="0.4" max="8" inputmode="decimal" value="${esc(st.w)}"></div><div><label for="h">高（公尺）</label><input id="h" type="number" step="0.1" min="0.4" max="3.2" inputmode="decimal" value="${esc(st.h)}"></div><div><label for="d">深（公尺）</label><input id="d" type="number" step="0.05" min="0.3" max="0.8" inputmode="decimal" value="${esc(st.d)}"></div></div>
-<label>板材等級</label><div class="three">${Object.entries(G).map(([k,g])=>`<button class="opt" data-g="${k}" aria-pressed="${st.g==k}"><b>${g.n}</b><small>${g.p.toLocaleString()}／m²</small></button>`).join('')}</div>
-<div class="card" style="margin-top:14px" id="q">${qhtml(r)}</div><p class="note">預估價，丈量後更新為確認價。</p></div>
-<div class="foot"><button class="cta" data-go="1">預約免費丈量</button></div>`},
-()=>{const t=quote().total;return`<div class="body">
-<label for="name">稱呼</label><input id="name" autocomplete="name" value="${esc(st.name)}" placeholder="王小姐">
-<label for="phone">手機</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(st.phone)}" placeholder="09xx-xxx-xxx">
-<div class="two"><div><label for="area">地區</label><input id="area" value="${esc(st.area)}" placeholder="新北市板橋區"></div><div><label for="ping">坪數</label><input id="ping" inputmode="decimal" value="${esc(st.ping)}" placeholder="22"></div></div>
-<label for="when">方便丈量的時間</label><select id="when">${['','平日白天','平日晚上','週六','週日'].map(x=>`<option value="${x}" ${st.when==x?'selected':''}>${x||'請選擇'}</option>`).join('')}</select>
-<label>付款方式</label><div class="two"><button class="opt" data-pay="bank" aria-pressed="${st.pay=='bank'}"><b>銀行分期</b><small>由銀行審核</small></button><button class="opt" data-pay="full" aria-pressed="${st.pay=='full'}"><b>一次付清</b><small>簽約時付款</small></button></div>
-${st.pay=='bank'?`<label for="n">期數</label><select id="n">${[12,24,36].map(n=>`<option value="${n}" ${st.n==n?'selected':''}>${n} 期</option>`).join('')}</select><div class="card" style="margin-top:12px"><div class="row"><span>這座櫃子每月約</span><span class="big">${nt(t/st.n)}</span></div></div><p class="note">以零利率試算，實際依合作銀行核准條件。</p>`:''}
-<label for="memo">想說的話（選填）</label><textarea id="memo" placeholder="例如：老屋翻新、想做全室">${esc(st.memo)}</textarea>
-<p id="err" class="err" role="alert"></p></div>
-<div class="foot"><button class="cta ${inLine?'line':''}" data-send>${canSend?'送出，傳到聖品 LINE':'送出預約'}</button></div>`},
+<h2>AI 模擬示意</h2><div class="ba"><figure><img class="img" src="img/1-original.jpg" alt="改造前：堆滿家具的房間" style="aspect-ratio:1"><figcaption>原始照片</figcaption></figure><figure><img class="img" src="img/3-cabinet.jpg" alt="改造後：左牆放上落地系統櫃" style="aspect-ratio:1"><figcaption>清空＋放上櫃子</figcaption></figure></div>
+<p class="note">照片只在你的手機上；送出預約後，請在聊天室把照片傳給我們。</p></div>
+${footSum(`<button class="cta" data-go="1">${st.photo?'下一步':'先跳過'}</button>`)}`,
+()=>{const T=TYPES[st.t],c=calc(st),e=hErr(st);return`<div class="body">
+${pkg()?`<div class="card"><div class="row"><b>${pkg().n}</b><span>${nt(pkg().p)}</span></div></div>`:''}
+<p>${pkg()?'套餐以外還想加的櫃子，':''}選櫃型與尺寸，加入估價清單。</p>
+<label>櫃型</label><div class="chips">${Object.entries(TYPES).map(([k,t])=>`<button data-t="${k}" aria-pressed="${st.t==k}">${t.n}</button>`).join('')}</div>
+<div class="three"><div><label for="w">寬 W（cm）</label><input id="w" type="number" inputmode="numeric" min="10" max="600" value="${esc(st.w)}" placeholder="例 150"></div><div><label for="h">高 H（${T.min}–${T.max}）</label><input id="h" type="number" inputmode="numeric" min="${T.min}" max="${T.max}" value="${esc(st.h)}"></div><div><label for="dd">深 D（固定）</label><input id="dd" value="${T.d}" readonly></div></div>
+<div class="two"><div><label for="q">數量（座）</label><input id="q" type="number" inputmode="numeric" min="1" max="20" value="${esc(st.q)}"></div>${T.noDrawer?'':`<div><label for="dr">每座抽屜（個）</label><input id="dr" type="number" inputmode="numeric" min="0" max="10" value="${esc(st.dr)}"></div>`}</div>
+<label class="check"><input type="checkbox" id="hd" ${st.hd?'checked':''}> ${T.push?'加購按壓式把手（每滿 45 cm 1 支，NT$250／支）':'改斜切免拉手（NT$10／cm）'}</label>
+<p class="note">一般五金拉手每滿 45 cm 配置 1 支，含在櫃體價格。抽屜 NT$2,500／個，含緩衝三節軌。</p>
+<div class="est" id="est">${estHtml(c,e)}</div>
+<button class="cta alt" style="width:100%;margin-top:10px" data-add ${c&&!e?'':'disabled'}>＋ 加入估價清單</button>
+<h2>我的估價清單</h2><div class="card">${pkg()?`<div class="line-item"><div><b>${pkg().n}</b><small>套餐活動起價</small></div><span>${nt(pkg().p)}</span><span></span></div>`:''}${st.items.length?st.items.map((i,n)=>`<div class="line-item"><div><b>${TYPES[i.t].n}</b><small>${esc(desc(i))}</small></div><span>${nt(calc(i).total)}</span><button class="x" data-del="${n}" aria-label="刪除這項">×</button></div>`).join(''):(pkg()?'':'<p style="margin:0">尚未加入櫃體</p>')}
+<div class="row"><b>全案預估合計</b><span class="big">${nt(grand())}</span></div></div>
+<p class="note">本試算僅供預算參考。正式價格以丈量、設計及正式報價單為準。</p></div>
+${footSum(`<button class="cta" data-go="1" ${grand()?'':'disabled'}>預約免費丈量</button>`)}`},
+()=>`<div class="body">
+<label for="name">姓名 *</label><input id="name" autocomplete="name" value="${esc(st.name)}">
+<label for="phone">電話 *</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(st.phone)}" placeholder="09xx-xxx-xxx">
+<label>可聯絡時段 *</label><div class="three">${['早上','下午','隨時'].map(x=>`<button class="opt" data-when="${x}" aria-pressed="${st.when==x}"><b>${x}</b></button>`).join('')}</div>
+<label for="area">案件地址或地區</label><input id="area" value="${esc(st.area)}" placeholder="新北市林口區">
+<label for="layout">格局／坪數</label><input id="layout" value="${esc(st.layout)}" placeholder="兩房一廳、22 坪">
+<label class="check"><input type="checkbox" id="inst" ${st.inst?'checked':''}> 想了解分期付款</label>
+<label for="memo">備註（選填）</label><textarea id="memo" placeholder="例如：新成屋、想做到天花板、有平面圖">${esc(st.memo)}</textarea>
+<p class="note">送出即同意提供上述聯絡資料，供本次估價及後續聯繫使用。</p><p id="err" class="err" role="alert"></p></div>
+${footSum(`<button class="cta ${inLine?'line':''}" data-send>${canSend?'送出，傳到 LINE':'送出預約'}</button>`)}`,
 ()=>`<div class="body ok"><div class="c">✓</div><h1>預約已送出</h1>
-<p>${st.sent==2?'訊息已傳到聖品傢俱的 LINE 聊天室，設計師會在這裡跟你約丈量時間。':'請把下面這段文字傳給聖品傢俱的 LINE，設計師會跟你約丈量時間。'}</p>
-${st.photo?'<div class="banner">別忘了：在聊天室把你家的照片傳給我們，設計師會回 AI 模擬圖。</div>':''}
+<p>${st.sent==2?'估價單已傳到 OBIS 歐必斯的 LINE 聊天室，專人會在這裡跟你約丈量時間。':'請把下面這段文字傳給 OBIS 歐必斯的 LINE，專人會跟你約丈量時間。'}</p>
+${st.photo?'<div class="banner">別忘了：在聊天室把牆面照片傳給我們，設計師會回 AI 模擬圖。</div>':''}
 ${st.sent==1?`<pre class="msg">${esc(st.msg)}</pre><button class="cta" style="width:100%" data-copy>複製文字</button>`:''}
-${inLine?'<button class="cta alt" style="width:100%;margin-top:10px" data-close>回到聊天室</button>':''}</div>`
+${inLine?'<button class="cta alt" style="width:100%;margin-top:10px" data-close>回到聊天室</button>':''}
+<p class="note" style="margin-top:16px">${SHOP.name}｜${SHOP.tel}<br>${SHOP.addr}</p></div>`
 ];
-function qhtml(r){return`<div class="row"><span>板材 ${r.area.toFixed(1)} m² × ${G[st.g].p.toLocaleString()}</span><span>${nt(r.board)}</span></div><div class="row"><span>五金 ${r.doors} 門鉸鍊</span><span>${nt(r.hw)}</span></div><div class="row"><span>組裝工資 ${(+st.w||0).toFixed(1)} 米</span><span>${nt(r.lab)}</span></div><div class="row"><b>預估價</b><span class="big">${nt(r.total)}</span></div>`}
-function render(){app.innerHTML=head()+V[st.s]();window.scrollTo(0,0);save()}
-function go(i){st.s=Math.max(0,Math.min(5,i));render()}
-function save(){try{const{photo,...rest}=st;sessionStorage.setItem('sp',JSON.stringify(rest))}catch(e){}}
-function buildMsg(){const r=quote();return['【預約免費丈量】',`稱呼：${st.name}`,`手機：${st.phone}`,`地區：${st.area||'—'}　坪數：${st.ping||'—'}`,`方便時間：${st.when}`,`看的案例：${CASE.title}`,`櫃子：${STYLES[st.style][0]}　${st.w}×${st.h}×${st.d} 公尺　${G[st.g].n}`,`預估價：${nt(r.total)}`,`付款：${st.pay=='bank'?'銀行分期 '+st.n+' 期':'一次付清'}`,st.memo?`備註：${st.memo}`:'',ref?`推薦來源：${ref}`:'',st.photo?'（稍後傳家裡照片）':''].filter(Boolean).join('\n')}
-async function send(){const e=document.getElementById('err');
- if(!st.name.trim())return e.textContent='請填稱呼';
- if(!/^09\d{2}-?\d{3}-?\d{3}$/.test(st.phone.trim()))return e.textContent='手機請填 09 開頭的 10 碼';
- if(!st.when)return e.textContent='請選方便丈量的時間';
+function estHtml(c,e){return e?`<span class="err">${e}</span>`:c?`<span>投影 ${c.area.toFixed(2)} m²${c.handle?'＋把手 '+nt(c.handle):''}${c.dp?'＋抽屜 '+nt(c.dp):''}</span><b class="big" style="font-size:20px">${nt(c.total)}</b>`:'<span>輸入寬度後顯示本項預估價</span><b>—</b>'}
+function render(){app.innerHTML=head()+V[st.s]();save()}
+function go(i){st.s=Math.max(0,Math.min(4,i));render();window.scrollTo(0,0)}
+function save(){try{const{photo,...r}=st;sessionStorage.setItem('obis',JSON.stringify(r))}catch(e){}}
+function buildMsg(){const P=pkg();return['【OBIS 估價單／預約免費丈量】',`姓名：${st.name}`,`電話：${st.phone}`,`可聯絡時段：${st.when}`,`地址：${st.area||'—'}　格局：${st.layout||'—'}`,P?`套餐：${P.n} ${nt(P.p)} 起`:'',...st.items.map((i,n)=>`櫃體${n+1}：${desc(i)}　${nt(calc(i).total)}`),`全案預估：${nt(grand())}`,st.inst?'想了解分期付款':'',st.memo?`備註：${st.memo}`:'',ref?`推薦來源：${ref}`:'',st.photo?'（稍後傳牆面照片）':''].filter(Boolean).join('\n')}
+async function send(){const e=$('err');
+ if(!st.name.trim())return e.textContent='請填姓名';
+ if(!/^0\d{1,3}-?\d{3,4}-?\d{3,4}$/.test(st.phone.trim()))return e.textContent='請填正確的電話號碼';
+ if(!st.when)return e.textContent='請選可聯絡時段';
  st.msg=buildMsg();
  if(canSend){try{await liff.sendMessages([{type:'text',text:st.msg}]);st.sent=2}catch(x){st.sent=1}}else st.sent=1;
- go(5)}
+ go(4)}
 app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
- if(D.go!=null)return go(st.s+ +D.go);
- if(D.tab!=null)st.tab=+D.tab;
- if(D.style!=null)st.style=+D.style;
- if(D.g)st.g=D.g;
- if(D.pay)st.pay=D.pay;
+ if(D.go!=null){if(st.s==0&&+D.go>0&&!st.pkg&&!st.s0)return;return go(st.s+ +D.go)}
+ if(D.pkg!=null){st.pkg=D.pkg;st.s0=1}
+ if(D.t){st.t=D.t;st.h=String(TYPES[D.t].h);if(TYPES[D.t].noDrawer)st.dr='0'}
+ if(D.add!=null){const it={t:st.t,w:st.w,h:st.h,q:st.q,hd:st.hd,dr:st.dr};if(calc(it)&&!hErr(it)){st.items.push(it);st.w='';st.q='1';st.dr='0';st.hd=false}}
+ if(D.del!=null)st.items.splice(+D.del,1);
+ if(D.when)st.when=D.when;
  if(D.clear!=null)st.photo='';
  if(D.send!=null)return send();
  if(D.copy!=null){try{await navigator.clipboard.writeText(st.msg);b.textContent='已複製 ✓'}catch(x){b.textContent='請長按上面文字複製'}return}
  if(D.close!=null){try{liff.closeWindow()}catch(x){}return}
  render()});
-app.addEventListener('input',e=>{const t=e.target;if(t.id in st&&t.type!='file'){st[t.id]=t.value;if(['w','h','d'].includes(t.id))document.getElementById('q').innerHTML=qhtml(quote());save()}});
+app.addEventListener('input',e=>{const t=e.target;if(t.type=='file'||t.type=='checkbox'||!(t.id in st))return;st[t.id]=t.value;
+ if(['w','h','q','dr'].includes(t.id)){const c=calc(st),er=hErr(st);$('est').innerHTML=estHtml(c,er);const a=app.querySelector('[data-add]');if(a)a.disabled=!(c&&!er)}save()});
 app.addEventListener('change',e=>{const t=e.target;
- if(t.id=='n'){st.n=+t.value;render()}
- if(t.id=='when'){st.when=t.value;save()}
+ if(t.type=='checkbox'&&t.id in st){st[t.id]=t.checked;if(t.id=='hd'){$('est').innerHTML=estHtml(calc(st),hErr(st))}save()}
  if(t.id=='file'&&t.files[0]){const fr=new FileReader();fr.onload=()=>{st.photo=fr.result;render()};fr.readAsDataURL(t.files[0])}});
-window.addEventListener('popstate',()=>{});
-try{const s=JSON.parse(sessionStorage.getItem('sp')||'null');if(s)st={...st,...s,sent:0,s:Math.min(s.s||0,4)}}catch(e){}
-(async()=>{if(LIFF_ID&&window.liff){try{await liff.init({liffId:LIFF_ID});inLine=liff.isInClient();
+try{const s=JSON.parse(sessionStorage.getItem('obis')||'null');if(s)st={...st,...s,sent:0,s:Math.min(s.s||0,3)}}catch(e){}
+(async()=>{if(LIFF_ID&&window.liff&&!qs.has('preview')){try{await liff.init({liffId:LIFF_ID});inLine=liff.isInClient();
   if(!liff.isLoggedIn()&&!inLine){liff.login({redirectUri:location.href});return}
   try{who=(await liff.getProfile()).displayName}catch(x){}
   canSend=inLine&&liff.isApiAvailable('sendMessages')}catch(x){console.warn(x)}}
