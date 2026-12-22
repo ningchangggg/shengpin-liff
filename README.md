@@ -14,3 +14,11 @@
 3. 加 LIFF：Size Full、Endpoint = GitHub Pages 網址、Scope 勾 profile 與 chat_message.write、Bot link 選 On (Aggressive)。
 4. 把 LIFF ID 填進 index.html 的 LIFF_ID，再推一次；頻道按 Publish（沒 Publish 只有管理員能開）。
 5. 官方帳號圖文選單放「我家也要這樣」按鈕連到 https://liff.line.me/<LIFF_ID>。
+
+## 師傅丈量模式（measure.html）
+LINE 連結：https://liff.line.me/2013362117-EyXGdtEy/measure.html （本機預覽：measure.html?preview）
+- 藍牙測距儀開「鍵盤模式」：點一格、按測距儀，數字自動填入；測距儀送 Enter／Tab 會跳到下一格。可讀 mm／cm／m（有寫單位照單位，沒寫照頁面設定）。
+- 每面牆：寬量上中下、頂天櫃的天花板量左中右＋樑下高，一律取最小值；差 ≥ 1 cm 提醒牆面不正。
+- 超過櫃型高度上限自動做到上限並提醒封板；低於下限擋住不能送。
+- 確認價照官網規則算，跟客人網頁預估價比差額；在客戶的 LINE 聊天室或群組打開，按鈕直接把確認價傳進去。
+- 資料存在這支手機（localStorage），關掉再開還在。
