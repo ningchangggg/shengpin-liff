@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBIS 歐必斯｜全屋系統櫃估價</title>
+<title>OBIS 歐必斯｜自己量、馬上報價</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#fbf9f6;--ink:#231d17;--soft:#6b5f52;--line:#e7dfd3;--wood:#8a5a35;--tan:#f2e6d8;--ok:#2f7d4f;--lg:#06a74b}
+:root{--bg:#fbf9f6;--ink:#231d17;--soft:#6b5f52;--line:#e7dfd3;--wood:#8a5a35;--tan:#f2e6d8;--ok:#2f7d4f;--lg:#06a74b;--warn:#8a5a00;--warnbg:#fff4d6;--bad:#a1361f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans TC',system-ui,sans-serif}
 button{font:inherit;cursor:pointer}
@@ -24,14 +24,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .cta.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .cta.line{background:var(--lg)}
 .cta:disabled{opacity:.45;cursor:default}
+.link{border:0;background:none;color:var(--wood);text-decoration:underline;padding:8px 0;min-height:44px;font-size:15px}
 h1{font-size:25px;line-height:1.2;margin:4px 0 8px}
 h2{font-size:19px;line-height:1.25;margin:20px 0 8px}
+h3{font-size:16px;margin:14px 0 4px}
 p{margin:0 0 10px;color:var(--soft)}
 .img{width:100%;border-radius:14px;display:block;object-fit:cover;background:#ece6dc}
 .note{font-size:13px;color:#8b7f72;margin:8px 0 0}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
-.row:last-child{border-bottom:0}.row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row:last-child{border-bottom:0}.row>:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
 .pk{width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;color:var(--ink);display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
 .pk[aria-pressed=true]{border-color:var(--wood);background:var(--tan)}
@@ -45,29 +47,36 @@ p{margin:0 0 10px;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button,.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:44px;color:var(--ink);padding:8px 12px;text-align:left}
 .chips button[aria-pressed=true],.opt[aria-pressed=true]{border-color:var(--wood);background:var(--tan);font-weight:700}
-.opt b{display:block;font-size:15px}.opt small{color:var(--soft);font-size:13px;font-weight:400}
+.opt{width:100%;margin-bottom:8px}.opt b{display:block;font-size:16px}.opt small{color:var(--soft);font-size:13px;font-weight:400}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
-input[readonly]{background:#f4f0ea;color:var(--soft)}
-textarea{min-height:80px;resize:vertical}
+input.pt{font-variant-numeric:tabular-nums;text-align:center;font-size:18px}
+input.pt.got{border-color:var(--ok);background:#f1f8f3}
+textarea{min-height:72px;resize:vertical}
 .check{display:flex;gap:10px;align-items:center;margin:12px 0 0;color:var(--ink);font-size:15px}
-.check input{width:22px;min-height:22px;height:22px;accent-color:var(--wood)}
-.line-item{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.line-item:last-child{border-bottom:0}
-.line-item b{font-size:15px}.line-item small{display:block;color:var(--soft);font-size:13px}
-.line-item .x{border:0;background:none;color:#a1361f;min-height:40px;width:40px;font-size:20px}
+.check input{width:22px;min-height:22px;height:22px;accent-color:var(--wood);flex:none}
 .banner{background:#e8f4ec;color:#1f5c38;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ba figure{margin:0}.ba figcaption{font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
-.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:24px 14px;background:#fff;color:var(--soft);cursor:pointer}
-.drop b{color:var(--ink)}
+.tip{background:#eef3f8;color:#2b4a66;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.tip ol,.tip ul{margin:6px 0 0;padding-left:20px}.tip li{margin:3px 0}
 .ok{text-align:center;padding:24px 6px}
 .ok .c{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;font-size:38px;display:grid;place-items:center;margin:0 auto 12px}
 pre.msg{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.6 'Noto Sans TC',sans-serif;text-align:left}
-.err{color:#a1361f;font-size:14px;margin-top:6px;min-height:1em}
-.trial{background:#fff4d6;color:#6b4c00;font-size:13px;text-align:center;padding:6px 12px}
-.est{background:var(--tan);border-radius:12px;padding:10px 12px;margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.err{color:var(--bad);font-size:14px;margin-top:6px;min-height:1em}
+.trial{background:var(--warnbg);color:#6b4c00;font-size:13px;text-align:center;padding:6px 12px}
+.wall{border-left:4px solid var(--wood)}
+.whead{display:flex;gap:8px;align-items:center}.whead input{flex:1;font-weight:700}
+.x{border:0;background:none;color:var(--bad);min-height:44px;min-width:44px;font-size:14px}
+.res{background:var(--tan);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+.res .row{border-color:#e3d3bf;font-size:14px}.res .row>span:first-child{flex:none}
+.flag{border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px}
+.flag.warn{background:var(--warnbg);color:var(--warn)}.flag.bad{background:#fbe4de;color:var(--bad)}.flag.good{background:#e8f4ec;color:#1f5c38}
+.dia{display:block;width:100%;max-width:300px;margin:6px auto 0}
+.dia .wl{fill:#f6f1ea;stroke:#cdbfae}.dia .fl{stroke:#cdbfae}
+.dia .a{stroke:#c3b4a2;stroke-width:2;marker-start:url(#ah);marker-end:url(#ah)}
+.dia .a.hl{stroke:var(--wood);stroke-width:3.5}
+.dia text{font-size:10px;fill:#8b7f72;font-family:inherit}.dia text.hl{fill:var(--wood);font-weight:700}
 </style>
 </head>
 <body>
@@ -76,8 +85,8 @@ pre.msg{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
 <script>
 {
 // ===== 設定（依官網 2026-12-22）=====
-const LIFF_ID = '2013362117-EyXGdtEy';
-const TRIAL = true; // 頁首顯示試用提示
+const LIFF_ID='2013362117-EyXGdtEy';
+const TRIAL=true;
 // 套餐：https://www.obis.com.tw/pages/package
 const PKGS=[
  {k:'1',n:'一房五件組',p:98000,q:{wardrobe:1,desk:1,tv:1,shoe:1,headboard:1}},
@@ -85,113 +94,235 @@ const PKGS=[
  {k:'3',n:'三房九件組',p:198000,q:{wardrobe:3,desk:3,tv:1,shoe:1,headboard:1}}];
 const PITEMS={wardrobe:['衣櫃','1500 × 600 × 2400 mm','每件含掛衣桿 4 支'],desk:['雙抽書桌','900 × 600 × 780 mm','含抽屜 2 個、緩衝三節軌'],tv:['電視櫃','1800 × 350 × 430 mm','活動層板 1 片'],shoe:['鞋櫃','900 × 400 × 2400 mm','上固定層板 2、下活動層板 3'],headboard:['床頭板','3000 × 50 × 1000 mm','各套餐均為 1 片']};
 // 快速估價：https://www.obis.com.tw/pages/6b24d8c3353164ebd5488bac
-const RATE=7990, PUSH=250, SPACING=45, SLOPE=10, DRAWER=2500;
+const RATE=7990,PUSH=250,SPACING=45,SLOPE=10,DRAWER=2500;
+// full：做到天花板的櫃子，高度用量到的（左中右＋樑下取最小）
+// pkg：套餐裡對應的品項與寬度（cm），這面牆放套餐櫃子時不另計價
 const TYPES={
- wardrobe:{n:'開門衣櫃',min:170,max:240,h:240,d:60,push:true},
- tall:{n:'收納高櫃',min:170,max:240,h:240,d:40,push:true},
+ wardrobe:{n:'開門衣櫃',min:170,max:240,h:240,d:60,push:true,full:true,pkg:['wardrobe',150]},
+ tall:{n:'收納高櫃',min:170,max:240,h:240,d:40,push:true,full:true},
+ shoeTall:{n:'鞋櫃高櫃',min:170,max:240,h:240,d:40,push:true,full:true,pkg:['shoe',90]},
  low:{n:'收納矮櫃',min:45,max:120,h:80,d:40},
  wall:{n:'收納吊櫃',min:20,max:120,h:60,d:35,noDrawer:true},
- shoeTall:{n:'鞋櫃高櫃',min:170,max:240,h:240,d:40,push:true},
  shoeLow:{n:'鞋櫃矮櫃',min:75,max:90,h:80,d:40},
- tv:{n:'電視櫃',min:30,max:50,h:43,d:35}};
+ tv:{n:'電視櫃',min:30,max:50,h:43,d:35,pkg:['tv',180]}};
+const TOOLS={
+ laser:{n:'雷射測距儀',s:'最準，推薦',tips:['開機後確認是從「機身底部」起算（多數測距儀預設如此）。','量寬：機身底部貼緊左邊牆，雷射點打到右邊牆，按一下就有讀數。','量高：機身底部貼地板，雷射往上打天花板。','藍牙款可開「鍵盤模式」：點一格、按測距，數字會自己填進來。']},
+ app:{n:'iPhone「測距儀」App',s:'手機內建，不用另外買',tips:['打開 iPhone 內建的「測距儀」App，照指示移動手機讓它認出牆面。','對準左牆角點 ＋，移到右牆角再點 ＋，就會顯示長度。','Pro 系列有 LiDAR 的機型比較準；誤差比雷射測距儀大，送出後設計師會用照片再核對。']},
+ tape:{n:'捲尺',s:'兩個人一起量比較準',tips:['一人壓住起點，一人拉到另一邊，尺要拉直、貼著牆。','超過 3 公尺容易下垂，量高時可以從地板往上推到天花板。']}};
+const OBST=['插座','開關','窗戶','門','樑','冷氣','管線'];
+const SKEW=1; // 同一面牆幾個點差到 1 cm 以上就提醒
 const SHOP={name:'OBIS 歐必斯',addr:'新北市林口區中山路 539 之 3 號',tel:'02-6604-2699'};
 // ====================================
 
 const qs=new URLSearchParams(location.search);
 const ref=(qs.get('ref')||'').replace(/[^\w\u4e00-\u9fff-]/g,'').slice(0,30);
-let st={s:0,pkg:'',photo:'',t:'wardrobe',w:'',h:'240',q:'1',hd:false,dr:'0',items:[],name:'',phone:'',when:'',area:'',layout:'',inst:false,memo:'',sent:0,msg:''};
+const KEY='obis-self';
+const newWall=n=>({name:'牆面 '+n,t:'wardrobe',w:['','',''],h:['','',''],beam:'',dh:'',cw:'',dr:'0',hd:false,ob:[],memo:'',usePkg:false,fill:true});
+let st={s:0,pkg:'',s0:0,tool:'',unit:'auto',walls:[newWall(1)],book:false,name:'',phone:'',when:'',area:'',layout:'',inst:false,memo:'',sent:0,msg:''};
 let who='',inLine=false,canSend=false;
 const app=document.getElementById('app'),$=i=>document.getElementById(i);
 const nt=v=>'NT$ '+Math.round(v).toLocaleString('zh-TW');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function calc(v){const T=TYPES[v.t],w=+v.w,h=+v.h,q=+v.q||0;if(!(w>0&&h>0&&q>0))return null;
- const area=w*h/10000*q,base=Math.round(area*RATE),per=Math.max(1,Math.floor(w/SPACING));
- const mode=v.hd?(T.push?'push':'slope'):'normal';
- const handle=mode=='push'?per*q*PUSH:mode=='slope'?Math.round(w*q*SLOPE):0;
- const drawers=T.noDrawer?0:(+v.dr||0)*q,dp=drawers*DRAWER;
- return{area,base,per,mode,handle,drawers,dp,total:base+handle+dp}}
-function hErr(v){const T=TYPES[v.t],h=+v.h;return(h<T.min||h>T.max)?`${T.n}高度要在 ${T.min}–${T.max} cm`:''}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=v=>(Math.round(v*10)/10).toLocaleString('zh-TW',{maximumFractionDigits:1});
 const pkg=()=>PKGS.find(p=>p.k==st.pkg);
-function grand(){return(pkg()?.p||0)+st.items.reduce((a,i)=>a+calc(i).total,0)}
-function desc(i){const T=TYPES[i.t],c=calc(i);return`${T.n} 寬${i.w}×高${i.h}×深${T.d} cm × ${i.q}座${c.mode=='push'?'、按壓式把手 '+c.per*i.q+' 支':c.mode=='slope'?'、斜切免拉手':''}${c.drawers?'、抽屜 '+c.drawers+' 個':''}`}
-const TITLES=['全屋系統櫃套餐','貼到我家','快速估價','預約免費丈量','完成'];
-function head(){return`${TRIAL?'<div class="trial">試用版・網頁價格為活動起價，以丈量後正式報價為準</div>':''}<div class="bar">${st.s&&st.s<4?'<button class="back" data-go="-1" aria-label="上一步">‹</button>':''}<b>${TITLES[st.s]}</b><small>OBIS × 尚品宅配</small></div><div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=st.s?'on':''}"></i>`).join('')}</div>`}
-function footSum(btn){const g=grand();return`<div class="foot"><div class="sum">目前預估<b>${g?nt(g):'—'}</b></div>${btn}</div>`}
+
+// 讀數 → 公分。有寫單位照單位；「自動」時：小於 10 當公尺、1000 以上當公釐、其餘當公分。
+function toCm(raw){const s=String(raw??'').trim().replace(/,/g,'.').toLowerCase();if(!s)return null;
+ const m=s.match(/\d+(\.\d+)?/);if(!m)return null;const v=parseFloat(m[0]);if(!(v>0))return null;
+ let u=/mm/.test(s)?'mm':/cm/.test(s)?'cm':/m/.test(s)?'m':st.unit;
+ if(u=='auto')u=v<10?'m':v>=1000?'mm':'cm';
+ return u=='mm'?v/10:u=='m'?v*100:v}
+const nums=a=>a.map(toCm).filter(v=>v!=null);
+
+// 套餐櫃子用了幾座
+// 回傳［這面牆是第幾座套餐櫃（從 1 起算）, 套餐有幾座］，超過的那幾面牆才擋
+function pkgUse(w){const T=TYPES[w.t];if(!T.pkg||!pkg())return[0,0];return[st.walls.filter(x=>x.t==w.t&&x.usePkg).indexOf(w)+1,pkg().q[T.pkg[0]]||0]}
+
+function priced(W,H,w,T){const area=W*H/10000,base=Math.round(area*RATE),per=Math.max(1,Math.floor(W/SPACING));
+ const mode=w.hd?(T.push?'push':'slope'):'normal',handle=mode=='push'?per*PUSH:mode=='slope'?Math.round(W*SLOPE):0;
+ const drawers=T.noDrawer?0:Math.max(0,Math.round(+w.dr||0)),dp=drawers*DRAWER;
+ return{W,H,area,base,per,mode,handle,drawers,dp,total:base+handle+dp}}
+
+function calc(w){const T=TYPES[w.t],ws=nums(w.w),hs=nums(w.h),beam=toCm(w.beam),flags=[];
+ if(!ws.length)return{flags,ready:false};
+ const wMin=Math.min(...ws),wMax=Math.max(...ws);
+ if(ws.length<3)flags.push(['warn',`寬只量了 ${ws.length} 點，建議上、中、下都量，比較不會做太大`]);
+ if(wMax-wMin>=SKEW)flags.push(['warn',`上下量起來差 ${f1(wMax-wMin)} cm（牆不一定是正的），已用最小的 ${f1(wMin)} cm 計算`]);
+ if(wMin>800)flags.push(['warn',`寬 ${f1(wMin)} cm 很大，請確認單位有沒有選對`]);
+ let room=null,H;
+ if(T.full){const all=beam!=null?[...hs,beam]:hs;if(!all.length)return{flags,ready:false,wMin};
+  room=Math.min(...all);
+  if(hs.length&&hs.length<3)flags.push(['warn',`天花板只量了 ${hs.length} 點，建議左、中、右都量`]);
+  if(hs.length>1&&Math.max(...hs)-Math.min(...hs)>=SKEW)flags.push(['warn',`天花板左右差 ${f1(Math.max(...hs)-Math.min(...hs))} cm，已用最低的計算`]);
+  if(beam!=null&&hs.length&&beam<Math.min(...hs))flags.push(['warn',`有樑，樑下 ${f1(beam)} cm，櫃子以樑下高度為準`]);
+  if(room>400)flags.push(['warn',`高 ${f1(room)} cm 很高，請確認單位有沒有選對`]);
+  H=Math.floor(room);
+  if(H>T.max){flags.push(['warn',`天花板 ${f1(room)} cm，比${T.n}最高的 ${T.max} cm 還高：櫃子做 ${T.max} cm，上方 ${f1(room-T.max)} cm 可以加做封板（設計師另報價）`]);H=T.max}
+  else if(H<T.min){flags.push(['bad',`可用高度只有 ${f1(room)} cm，比${T.n}最矮的 ${T.min} cm 還低，請改選矮櫃`]);return{flags,ready:false,wMin,room}}
+ }else{H=Math.round(+w.dh||T.h);if(!(H>=T.min&&H<=T.max)){flags.push(['bad',`${T.n}高度要在 ${T.min}–${T.max} cm`]);return{flags,ready:false,wMin}}}
+ let W=Math.floor(wMin);const cw=Math.round(+w.cw||0);
+ if(cw>0){if(cw>W){flags.push(['bad',`想做的寬度 ${cw} cm 比量到的 ${W} cm 還大`]);return{flags,ready:false,wMin,room}}W=cw}
+ if(W<20){flags.push(['bad','寬度太小，請確認數字和單位']);return{flags,ready:false,wMin,room}}
+ if(w.ob.length)flags.push(['warn','這面牆有'+w.ob.join('、')+'，請在備註寫位置，或在聊天室補照片']);
+ const P=w.usePkg&&T.pkg&&pkg();
+ if(P){const[used,max]=pkgUse(w),pw=T.pkg[1],nm=PITEMS[T.pkg[0]][0];
+  if(used>max){flags.push(['bad',`${pkg().n}的${nm}只有 ${max} 座，這是第 ${used} 座，請取消勾選或改成另外加做`]);return{flags,ready:false,wMin,room}}
+  if(W<=pw){flags.push(['good',`放套餐${nm}（寬 ${pw} cm 依牆面縮成 ${W} cm，縮小不減價）`]);return{flags,ready:true,wMin,room,W,H,pkgW:W,extra:null,total:0}}
+  const L=W-pw;
+  if(w.fill&&L>=20){const ex=priced(L,H,w,T);flags.push(['good',`套餐${nm} ${pw} cm ＋ 加做 ${L} cm，剛好做滿 ${W} cm`]);return{flags,ready:true,wMin,room,W,H,pkgW:pw,extra:ex,total:ex.total}}
+  flags.push(['good',`放套餐${nm} ${pw} cm，旁邊還剩 ${L} cm`]);return{flags,ready:true,wMin,room,W,H,pkgW:pw,left:L,extra:null,total:0}}
+ const c=priced(W,H,w,T);return{flags,ready:true,wMin,room,...c,pkgW:0,extra:null}}
+
+const grand=()=>(pkg()?.p||0)+st.walls.reduce((a,w)=>{const c=calc(w);return a+(c.ready?c.total:0)},0);
+const readyWalls=()=>st.walls.filter(w=>calc(w).ready);
+const allReady=()=>st.walls.length&&st.walls.every(w=>calc(w).ready);
+
+function sizeTxt(w,c){const T=TYPES[w.t],o=[];
+ if(c.pkgW)o.push(`套餐${PITEMS[T.pkg[0]][0]} 寬${c.pkgW}`);
+ const p=c.extra||(!c.pkgW?c:null);
+ if(p)o.push(`${c.pkgW?'加做':''}寬${p.W}×高${p.H}×深${T.d} cm${p.mode=='push'?'、按壓把手 '+p.per+' 支':p.mode=='slope'?'、斜切免拉手':''}${p.drawers?'、抽屜 '+p.drawers+' 個':''}`);
+ return o.join(' ＋ ')}
+
+const dia=(i,full)=>`<svg class="dia" viewBox="0 0 240 ${full?150:120}" aria-hidden="true" data-dia="${i}"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b19a80"/></marker></defs>
+<rect class="wl" x="20" y="10" width="200" height="${full?120:90}" rx="2"/><line class="fl" x1="0" y1="${full?130:100}" x2="240" y2="${full?130:100}"/>
+${[[0,'上',32],[1,'中',full?70:55],[2,'下',full?108:80]].map(([j,l,y])=>`<line class="a" data-a="w${j}" x1="26" y1="${y}" x2="${full?150:214}" y2="${y}"/><text data-a="w${j}" x="${full?156:110}" y="${y-4}">寬・${l}</text>`).join('')}
+${full?[[0,'左',172],[1,'中',192],[2,'右',212]].map(([j,l,x])=>`<line class="a" data-a="h${j}" x1="${x}" y1="124" x2="${x}" y2="16"/><text data-a="h${j}" x="${x-5}" y="146">${l}</text>`).join('')+'<text x="236" y="8" font-size="9" text-anchor="end">高：地板→天花板</text>':''}</svg>`;
+
+function resHtml(w){const c=calc(w),T=TYPES[w.t],ws=nums(w.w),hs=nums(w.h);
+ return`${ws.length?`<div class="row"><span>量到的寬</span><span>${ws.map(f1).join('／')} cm</span></div>`:''}${T.full&&(hs.length||toCm(w.beam)!=null)?`<div class="row"><span>量到的高</span><span>${hs.map(f1).join('／')||'—'}${toCm(w.beam)!=null?'，樑下 '+f1(toCm(w.beam)):''} cm</span></div>`:''}
+${c.ready?`<div class="row"><span>櫃子</span><span style="white-space:normal">${esc(sizeTxt(w,c))}</span></div>${(c.extra||(!c.pkgW&&c.base))?(p=>`<div class="row"><span>${p.area.toFixed(2)} m² × 7,990</span><span>${nt(p.base)}</span></div>${p.handle?`<div class="row"><span>${p.mode=='push'?`按壓把手 ${p.per} 支`:'斜切免拉手'}</span><span>${nt(p.handle)}</span></div>`:''}${p.dp?`<div class="row"><span>抽屜 ${p.drawers} 個</span><span>${nt(p.dp)}</span></div>`:''}`)(c.extra||c):''}<div class="row"><b>這面牆${c.pkgW?(c.extra?'（只算加做）':'（套餐內，不另計）'):''}</b><b>${nt(c.total)}</b></div>`:`<div class="row"><span>量完寬${T.full?'和高':''}就會算出價格</span><span>—</span></div>`}
+${c.flags.map(f=>`<div class="flag ${f[0]}">${esc(f[1])}</div>`).join('')}${c.ready&&!c.flags.some(f=>f[0]!='good')?'<div class="flag good">尺寸看起來沒問題 ✓</div>':''}`}
+
+function wallHtml(w,i){const T=TYPES[w.t],P=pkg();
+ const pts=(k,labels)=>`<div class="three">${labels.map((l,j)=>`<div><label for="${k}${i}_${j}">${l}</label><input class="pt ${toCm(w[k][j])!=null?'got':''}" id="${k}${i}_${j}" data-w="${i}" data-k="${k}" data-j="${j}" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(w[k][j])}"></div>`).join('')}</div>`;
+ const unit=st.unit=='auto'?'cm 或 m 都可以':{m:'公尺',cm:'公分',mm:'公釐'}[st.unit];
+ return`<div class="card wall" id="wall${i}"><div class="whead"><input aria-label="牆面名稱" data-w="${i}" data-k="name" value="${esc(w.name)}">${st.walls.length>1?`<button class="x" data-delw="${i}">刪除</button>`:''}</div>
+<label>這面牆要做</label><div class="chips">${Object.entries(TYPES).map(([k,t])=>`<button data-w="${i}" data-t="${k}" aria-pressed="${w.t==k}">${t.n}</button>`).join('')}</div>
+${T.pkg&&P?`<label class="check"><input type="checkbox" data-w="${i}" data-k="usePkg" ${w.usePkg?'checked':''}> 放${P.n}裡的${PITEMS[T.pkg[0]][0]}（不另計價）</label>${w.usePkg?`<label class="check"><input type="checkbox" data-w="${i}" data-k="fill" ${w.fill?'checked':''}> 剩下的寬度也做滿（加做部分照尺寸計價）</label>`:''}`:''}
+${dia(i,T.full)}
+<h3>① 量牆寬（${unit}）</h3><p class="note" style="margin:0">在離地約 30、100、200 cm 的高度各量一次，避開踢腳板和窗框。</p>${pts('w',['上','中','下'])}
+${T.full?`<h3>② 量天花板高</h3><p class="note" style="margin:0">從地板往上量到天花板，靠左、中間、靠右各一次。</p>${pts('h',['左','中','右'])}
+<label for="beam${i}">有樑的話，量樑下到地板（沒有就空白）</label><input class="pt ${toCm(w.beam)!=null?'got':''}" id="beam${i}" data-w="${i}" data-k="beam" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${esc(w.beam)}">`
+ :`<label for="dh${i}">櫃子要做多高（cm，${T.min}–${T.max}）</label><input id="dh${i}" data-w="${i}" data-k="dh" inputmode="numeric" value="${esc(w.dh||T.h)}">`}
+<h3>${T.full?'③':'②'} 選配</h3>
+<div class="two"><div><label for="cw${i}">只做一部分寬度（cm，空白＝整面）</label><input id="cw${i}" data-w="${i}" data-k="cw" inputmode="numeric" value="${esc(w.cw)}"></div>${T.noDrawer?'<div></div>':`<div><label for="dr${i}">抽屜（個，NT$2,500／個）</label><input id="dr${i}" data-w="${i}" data-k="dr" inputmode="numeric" value="${esc(w.dr)}"></div>`}</div>
+<label for="hd${i}">把手</label><select id="hd${i}" data-w="${i}" data-k="hd"><option value="">一般把手（已含在價格）</option><option value="1" ${w.hd?'selected':''}>${T.push?'按壓式把手（每滿 45 cm 1 支，NT$250／支）':'斜切免拉手（NT$10／cm）'}</option></select>
+<label>牆上有這些嗎？</label><div class="chips">${OBST.map(o=>`<button data-w="${i}" data-ob="${o}" aria-pressed="${w.ob.includes(o)}">${o}</button>`).join('')}</div>
+<label for="memo${i}">位置備註（選填）</label><textarea id="memo${i}" data-w="${i}" data-k="memo" placeholder="例：插座離左邊 35 cm、離地 30 cm">${esc(w.memo)}</textarea>
+<div class="res" id="res${i}">${resHtml(w)}</div></div>`}
+
+const TITLES=['全屋系統櫃套餐','準備量尺寸','自己量・馬上報價','報價單','完成'];
+function head(){const t=st.book&&st.s==3?'預約免費丈量':TITLES[st.s];return`${TRIAL?'<div class="trial">試用版・依你量的尺寸試算，設計師核對後以正式報價為準</div>':''}<div class="bar">${st.s&&st.s<4?'<button class="back" data-back aria-label="上一步">‹</button>':''}<b>${t}</b><small>OBIS × 尚品宅配</small></div><div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=st.s?'on':''}"></i>`).join('')}</div>`}
+const footSum=btn=>`<div class="foot"><div class="sum">自量報價<b id="tot">${grand()?nt(grand()):'—'}</b></div>${btn}</div>`;
+
 const V=[
 ()=>{const P=pkg();return`<div class="body">${who||ref?`<div class="banner">${who?esc(who)+'，':''}歡迎！${ref?'你是從 '+esc(ref)+' 的分享來的':''}</div>`:''}
-<h1>家的收納，從這裡開始</h1><p>從一房到三房，依預算挑選基本收納組合。SUNPINA 尚品宅配台灣指定代理，OBIS 歐必斯在地丈量、安裝與售後。</p>
+<h1>自己量，馬上知道多少錢</h1><p>用測距儀或手機量一下牆面，系統照官網規則直接算出櫃子價格，不用等人上門。先挑套餐，或直接自己配櫃子。</p>
 ${PKGS.map(p=>`<button class="pk" data-pkg="${p.k}" aria-pressed="${st.pkg==p.k}"><b>${p.n}</b><span class="pr">${nt(p.p)} 起</span><small>衣櫃 ${p.q.wardrobe}・雙抽書桌 ${p.q.desk}・電視櫃 1・鞋櫃 1・床頭板 1</small></button>`).join('')}
-<button class="pk" data-pkg="" aria-pressed="${st.pkg===''&&st.s0}"><b>不選套餐</b><span class="pr" style="font-size:15px">自己配櫃子</span><small>直接用快速估價，依尺寸計算</small></button>
-<h2>${P?P.n+' 內容':'五大基本品項'}</h2><div class="items">${Object.entries(PITEMS).map(([k,v],i)=>`<div class="it${k=='headboard'?' wide':''}"><img src="img/${k}.jpg" alt="${v[0]}渲染示意" loading="lazy"><div><b>${v[0]}${P?' × '+P.q[k]:''}</b>${v[1]}<br>${v[2]}</div></div>`).join('')}</div>
-<p class="note">尺寸為寬 × 深 × 高。圖片為渲染示意，實際色澤依實體色板為準。基本拉手（下延伸、45° 斜切）、櫃體 25 款與櫃門 28 款指定色卡。尺寸縮小不減價；超出尺寸、變更品項或加抽屜、燈帶、見光板等另行報價。</p></div>
-<div class="foot"><button class="cta" data-go="1">${P?'選 '+P.n+'，下一步':st.s0?'不選套餐，下一步':'先選一組，或選「不選套餐」'}</button></div>`},
-()=>`<div class="body"><p>拍一張要做櫃子的牆面，設計師會用 AI 清空房間、放上櫃子，在 LINE 回傳模擬圖。</p>
-${st.photo?`<img class="img" src="${st.photo}" alt="你上傳的照片" style="max-height:300px"><button class="opt" style="margin-top:8px;width:100%" data-clear>換一張</button>`:'<label class="drop" for="file"><span><b>選擇或拍一張照片</b><br>牆面拍完整、光線亮一點最好</span></label>'}
-<input id="file" type="file" accept="image/*" hidden>
-<h2>AI 模擬示意</h2><div class="ba"><figure><img class="img" src="img/1-original.jpg" alt="改造前：堆滿家具的房間" style="aspect-ratio:1"><figcaption>原始照片</figcaption></figure><figure><img class="img" src="img/3-cabinet.jpg" alt="改造後：左牆放上落地系統櫃" style="aspect-ratio:1"><figcaption>清空＋放上櫃子</figcaption></figure></div>
-<p class="note">照片只在你的手機上；送出預約後，請在聊天室把照片傳給我們。</p></div>
-${footSum(`<button class="cta" data-go="1">${st.photo?'下一步':'先跳過'}</button>`)}`,
-()=>{const T=TYPES[st.t],c=calc(st),e=hErr(st);return`<div class="body">
-${pkg()?`<div class="card"><div class="row"><b>${pkg().n}</b><span>${nt(pkg().p)}</span></div></div>`:''}
-<p>${pkg()?'套餐以外還想加的櫃子，':''}選櫃型與尺寸，加入估價清單。</p>
-<label>櫃型</label><div class="chips">${Object.entries(TYPES).map(([k,t])=>`<button data-t="${k}" aria-pressed="${st.t==k}">${t.n}</button>`).join('')}</div>
-<div class="three"><div><label for="w">寬 W（cm）</label><input id="w" type="number" inputmode="numeric" min="10" max="600" value="${esc(st.w)}" placeholder="例 150"></div><div><label for="h">高 H（${T.min}–${T.max}）</label><input id="h" type="number" inputmode="numeric" min="${T.min}" max="${T.max}" value="${esc(st.h)}"></div><div><label for="dd">深 D（固定）</label><input id="dd" value="${T.d}" readonly></div></div>
-<div class="two"><div><label for="q">數量（座）</label><input id="q" type="number" inputmode="numeric" min="1" max="20" value="${esc(st.q)}"></div>${T.noDrawer?'':`<div><label for="dr">每座抽屜（個）</label><input id="dr" type="number" inputmode="numeric" min="0" max="10" value="${esc(st.dr)}"></div>`}</div>
-<label class="check"><input type="checkbox" id="hd" ${st.hd?'checked':''}> ${T.push?'加購按壓式把手（每滿 45 cm 1 支，NT$250／支）':'改斜切免拉手（NT$10／cm）'}</label>
-<p class="note">一般五金拉手每滿 45 cm 配置 1 支，含在櫃體價格。抽屜 NT$2,500／個，含緩衝三節軌。</p>
-<div class="est" id="est">${estHtml(c,e)}</div>
-<button class="cta alt" style="width:100%;margin-top:10px" data-add ${c&&!e?'':'disabled'}>＋ 加入估價清單</button>
-<h2>我的估價清單</h2><div class="card">${pkg()?`<div class="line-item"><div><b>${pkg().n}</b><small>套餐活動起價</small></div><span>${nt(pkg().p)}</span><span></span></div>`:''}${st.items.length?st.items.map((i,n)=>`<div class="line-item"><div><b>${TYPES[i.t].n}</b><small>${esc(desc(i))}</small></div><span>${nt(calc(i).total)}</span><button class="x" data-del="${n}" aria-label="刪除這項">×</button></div>`).join(''):(pkg()?'':'<p style="margin:0">尚未加入櫃體</p>')}
-<div class="row"><b>全案預估合計</b><span class="big">${nt(grand())}</span></div></div>
-<p class="note">本試算僅供預算參考。正式價格以丈量、設計及正式報價單為準。</p></div>
-${footSum(`<button class="cta" data-go="1" ${grand()?'':'disabled'}>預約免費丈量</button>`)}`},
+<button class="pk" data-pkg="" aria-pressed="${st.pkg===''&&!!st.s0}"><b>不選套餐</b><span class="pr" style="font-size:15px">自己配櫃子</span><small>每面牆照量到的尺寸計價</small></button>
+<h2>${P?P.n+' 內容':'五大基本品項'}</h2><div class="items">${Object.entries(PITEMS).map(([k,v])=>`<div class="it${k=='headboard'?' wide':''}"><img src="img/${k}.jpg" alt="${v[0]}渲染示意" loading="lazy"><div><b>${v[0]}${P?' × '+P.q[k]:''}</b>${v[1]}<br>${v[2]}</div></div>`).join('')}</div>
+<p class="note">尺寸為寬 × 深 × 高。圖片為渲染示意，實際色澤依實體色板為準。尺寸縮小不減價；超出尺寸、變更品項或加抽屜、燈帶、見光板等另行報價。</p></div>
+<div class="foot"><button class="cta" data-next ${st.s0?'':'disabled'}>${P?'選 '+P.n+'，開始量尺寸':st.s0?'不選套餐，開始量尺寸':'先選一組，或選「不選套餐」'}</button></div>`},
+()=>{const T=TOOLS[st.tool];return`<div class="body">
+<p>你手邊有哪一種工具？選了會告訴你怎麼量。</p>
+${Object.entries(TOOLS).map(([k,t])=>`<button class="opt" data-tool="${k}" aria-pressed="${st.tool==k}"><b>${t.n}</b><small>${t.s}</small></button>`).join('')}
+${T?`<div class="tip"><b>${T.n}怎麼量</b><ol>${T.tips.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+<div class="tip"><b>每面牆都一樣</b><ul><li>寬量上、中、下 3 次，系統會取最小的，櫃子才放得進去。</li><li>要做到天花板的櫃子，再量左、中、右 3 次高度；有樑就量樑下。</li><li>順手拍一張整面牆的照片，送出後傳到聊天室，設計師會幫你核對尺寸、回傳 AI 模擬圖。</li></ul></div>
+<label for="unit">讀數單位</label><select id="unit" data-k="unit">${[['auto','自動判斷（2.41 當公尺、241 當公分）'],['m','公尺 m'],['cm','公分 cm'],['mm','公釐 mm']].map(u=>`<option value="${u[0]}" ${st.unit==u[0]?'selected':''}>${u[1]}</option>`).join('')}</select>`:''}
+<p style="margin-top:18px">不想自己量？<button class="link" data-book>改成預約師傅免費到府丈量</button></p></div>
+${footSum(`<button class="cta" data-next ${st.tool?'':'disabled'}>${st.tool?'開始量第一面牆':'先選工具'}</button>`)}`},
 ()=>`<div class="body">
-<label for="name">姓名 *</label><input id="name" autocomplete="name" value="${esc(st.name)}">
-<label for="phone">電話 *</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(st.phone)}" placeholder="09xx-xxx-xxx">
-<label>可聯絡時段 *</label><div class="three">${['早上','下午','隨時'].map(x=>`<button class="opt" data-when="${x}" aria-pressed="${st.when==x}"><b>${x}</b></button>`).join('')}</div>
-<label for="area">案件地址或地區</label><input id="area" value="${esc(st.area)}" placeholder="新北市林口區">
-<label for="layout">格局／坪數</label><input id="layout" value="${esc(st.layout)}" placeholder="兩房一廳、22 坪">
-<label class="check"><input type="checkbox" id="inst" ${st.inst?'checked':''}> 想了解分期付款</label>
-<label for="memo">備註（選填）</label><textarea id="memo" placeholder="例如：新成屋、想做到天花板、有平面圖">${esc(st.memo)}</textarea>
-<p class="note">送出即同意提供上述聯絡資料，供本次估價及後續聯繫使用。</p><p id="err" class="err" role="alert"></p></div>
-${footSum(`<button class="cta ${inLine?'line':''}" data-send>${canSend?'送出，傳到 LINE':'送出預約'}</button>`)}`,
-()=>`<div class="body ok"><div class="c">✓</div><h1>預約已送出</h1>
-<p>${st.sent==2?'估價單已傳到 OBIS 歐必斯的 LINE 聊天室，專人會在這裡跟你約丈量時間。':'請把下面這段文字傳給 OBIS 歐必斯的 LINE，專人會跟你約丈量時間。'}</p>
-${st.photo?'<div class="banner">別忘了：在聊天室把牆面照片傳給我們，設計師會回 AI 模擬圖。</div>':''}
+${pkg()?`<div class="card"><div class="row"><b>${pkg().n}</b><span>${nt(pkg().p)}</span></div><p class="note" style="margin:4px 0 0">放套餐櫃子的牆，勾「放套餐裡的…」就不會重複計價。</p></div>`:''}
+<p>一面牆一張卡，量完數字會變綠、下面馬上算出價格。${st.tool=='laser'?'藍牙測距儀開鍵盤模式，點第一格就能連續量。':''}</p>
+${st.walls.map(wallHtml).join('')}
+<button class="cta alt" style="width:100%" data-addw>＋ 再量一面牆</button>
+<p id="err" class="err" role="alert"></p></div>
+${footSum(`<button class="cta" data-next>看報價單</button>`)}`,
+()=>{const P=pkg(),b=st.book;return`<div class="body">
+${b?'<p>留下聯絡方式，專人會跟你約丈量時間。</p>':`<div class="card">${P?`<div class="row"><span>${P.n}</span><span>${nt(P.p)}</span></div>`:''}${st.walls.map(w=>{const c=calc(w);return`<div class="row"><span>${esc(w.name)}・${TYPES[w.t].n}<br><small style="color:var(--soft)">${esc(sizeTxt(w,c))}</small></span><span>${nt(c.total)}</span></div>`}).join('')}
+<div class="row"><b>自量報價合計</b><span class="big">${nt(grand())}</span></div></div>
+<p class="note">依你量的尺寸、照官網快速估價規則計算。送出後設計師會用照片核對尺寸，確認後給正式報價；尺寸看不清楚時才會再約現場複尺。</p>
+<h2>報價單要傳給誰</h2>`}
+<label for="name">姓名 *</label><input id="name" data-k="name" autocomplete="name" value="${esc(st.name)}">
+<label for="phone">電話 *</label><input id="phone" data-k="phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(st.phone)}" placeholder="09xx-xxx-xxx">
+<label>方便聯絡的時段 *</label><div class="three">${['早上','下午','隨時'].map(x=>`<button class="opt" data-when="${x}" aria-pressed="${st.when==x}"><b>${x}</b></button>`).join('')}</div>
+<label for="area">案場地區</label><input id="area" data-k="area" value="${esc(st.area)}" placeholder="新北市林口區">
+<label for="layout">格局／坪數</label><input id="layout" data-k="layout" value="${esc(st.layout)}" placeholder="兩房一廳、22 坪">
+<label class="check"><input type="checkbox" data-k="inst" ${st.inst?'checked':''}> 想了解分期付款</label>
+<label for="memo">其他想說的（選填）</label><textarea id="memo" data-k="memo" placeholder="例如：新成屋、想要白色、有平面圖">${esc(st.memo)}</textarea>
+<p class="note">送出即同意提供上述聯絡資料，供本次報價及後續聯繫使用。</p><p id="err" class="err" role="alert"></p></div>
+${b?`<div class="foot"><button class="cta ${inLine?'line':''}" data-send>${canSend?'送出預約，傳到 LINE':'送出預約'}</button></div>`:footSum(`<button class="cta ${inLine?'line':''}" data-send>${canSend?'送出報價單到 LINE':'送出報價單'}</button>`)}`},
+()=>`<div class="body ok"><div class="c">✓</div><h1>${st.book?'預約已送出':'報價單已送出'}</h1>
+<p>${st.sent==2?(st.book?'已傳到 OBIS 歐必斯的 LINE 聊天室，專人會在這裡跟你約時間。':'已傳到 OBIS 歐必斯的 LINE 聊天室，設計師核對尺寸後會在這裡回覆正式報價。'):'請把下面這段文字傳給 OBIS 歐必斯的 LINE。'}</p>
+${st.book?'':'<div class="banner">下一步：在聊天室傳每面牆的照片（拍得到整面牆最好），設計師會核對尺寸，並回傳櫃子放上去的 AI 模擬圖。</div>'}
 ${st.sent==1?`<pre class="msg">${esc(st.msg)}</pre><button class="cta" style="width:100%" data-copy>複製文字</button>`:''}
 ${inLine?'<button class="cta alt" style="width:100%;margin-top:10px" data-close>回到聊天室</button>':''}
+<button class="cta alt" style="width:100%;margin-top:10px" data-again>回去改尺寸</button>
 <p class="note" style="margin-top:16px">${SHOP.name}｜${SHOP.tel}<br>${SHOP.addr}</p></div>`
 ];
-function estHtml(c,e){return e?`<span class="err">${e}</span>`:c?`<span>投影 ${c.area.toFixed(2)} m²${c.handle?'＋把手 '+nt(c.handle):''}${c.dp?'＋抽屜 '+nt(c.dp):''}</span><b class="big" style="font-size:20px">${nt(c.total)}</b>`:'<span>輸入寬度後顯示本項預估價</span><b>—</b>'}
+
 function render(){app.innerHTML=head()+V[st.s]();save()}
 function go(i){st.s=Math.max(0,Math.min(4,i));render();window.scrollTo(0,0)}
-function save(){try{const{photo,...r}=st;sessionStorage.setItem('obis',JSON.stringify(r))}catch(e){}}
-function buildMsg(){const P=pkg();return['【OBIS 估價單／預約免費丈量】',`姓名：${st.name}`,`電話：${st.phone}`,`可聯絡時段：${st.when}`,`地址：${st.area||'—'}　格局：${st.layout||'—'}`,P?`套餐：${P.n} ${nt(P.p)} 起`:'',...st.items.map((i,n)=>`櫃體${n+1}：${desc(i)}　${nt(calc(i).total)}`),`全案預估：${nt(grand())}`,st.inst?'想了解分期付款':'',st.memo?`備註：${st.memo}`:'',ref?`推薦來源：${ref}`:'',st.photo?'（稍後傳牆面照片）':''].filter(Boolean).join('\n')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function refresh(i){const r=$('res'+i);if(r)r.innerHTML=resHtml(st.walls[i]);const t=$('tot');if(t)t.textContent=grand()?nt(grand()):'—'}
+
+function buildMsg(){const P=pkg();
+ if(st.book)return['【OBIS 預約免費丈量】',`姓名：${st.name}`,`電話：${st.phone}`,`可聯絡時段：${st.when}`,`地區：${st.area||'—'}　格局：${st.layout||'—'}`,P?`有興趣：${P.n} ${nt(P.p)} 起`:'',st.inst?'想了解分期付款':'',st.memo?`備註：${st.memo}`:'',ref?`推薦來源：${ref}`:''].filter(Boolean).join('\n');
+ const L=['【OBIS 自量報價單】',`姓名：${st.name}　電話：${st.phone}`,`可聯絡時段：${st.when}　地區：${st.area||'—'}　格局：${st.layout||'—'}`,`量測工具：${TOOLS[st.tool]?.n||'—'}`];
+ if(P)L.push(`套餐：${P.n} ${nt(P.p)}`);
+ st.walls.forEach((w,i)=>{const c=calc(w),T=TYPES[w.t];
+  L.push('',`${i+1}. ${w.name}｜${T.n}`,`　量到寬：${nums(w.w).map(f1).join('／')} cm`);
+  if(T.full)L.push(`　量到高：${nums(w.h).map(f1).join('／')||'—'} cm${toCm(w.beam)!=null?'，樑下 '+f1(toCm(w.beam)):''}`);
+  L.push(`　櫃子：${sizeTxt(w,c)}`,`　價格：${nt(c.total)}${c.pkgW?(c.extra?'（套餐櫃不另計，此為加做）':'（套餐內）'):''}`);
+  c.flags.filter(f=>f[0]=='warn').forEach(f=>L.push('　⚠ '+f[1]));
+  if(w.memo.trim())L.push('　備註：'+w.memo.trim())});
+ L.push('',`自量報價合計：${nt(grand())}`);
+ if(st.inst)L.push('想了解分期付款');if(st.memo)L.push(`其他：${st.memo}`);if(ref)L.push(`推薦來源：${ref}`);
+ L.push('※ 依客戶自量尺寸、官網快速估價規則計算；設計師核對尺寸後提供正式報價。（稍後傳牆面照片）');
+ return L.join('\n')}
 async function send(){const e=$('err');
  if(!st.name.trim())return e.textContent='請填姓名';
  if(!/^0\d{1,3}-?\d{3,4}-?\d{3,4}$/.test(st.phone.trim()))return e.textContent='請填正確的電話號碼';
- if(!st.when)return e.textContent='請選可聯絡時段';
+ if(!st.when)return e.textContent='請選方便聯絡的時段';
  st.msg=buildMsg();
- if(canSend){try{await liff.sendMessages([{type:'text',text:st.msg}]);st.sent=2}catch(x){st.sent=1}}else st.sent=1;
+ if(canSend){try{await liff.sendMessages([{type:'text',text:st.msg.slice(0,4900)}]);st.sent=2}catch(x){st.sent=1}}else st.sent=1;
  go(4)}
+
+// 鍵盤模式：測距儀多半在數字後送 Enter 或 Tab → 跳到下一個測量格
+function nextPt(el){const all=[...app.querySelectorAll('input.pt')],k=all.indexOf(el);if(k>=0&&all[k+1])all[k+1].focus();else el.blur()}
+app.addEventListener('keydown',e=>{const t=e.target;if(t.classList?.contains('pt')&&(e.key=='Enter'||e.key=='Tab')&&!e.shiftKey){e.preventDefault();nextPt(t)}});
+// 點到哪一格，示意圖就亮哪一條
+app.addEventListener('focusin',e=>{const t=e.target,D=t.dataset;app.querySelectorAll('.dia .hl').forEach(x=>x.classList.remove('hl'));
+ if(D.j!=null&&(D.k=='w'||D.k=='h'))app.querySelectorAll(`[data-dia="${D.w}"] [data-a="${D.k}${D.j}"]`).forEach(x=>x.classList.add('hl'))});
+app.addEventListener('input',e=>{const t=e.target,D=t.dataset;if(!D.k||t.type=='checkbox')return;
+ if(D.w!=null){const w=st.walls[+D.w];if(D.j!=null)w[D.k][+D.j]=t.value;else w[D.k]=D.k=='hd'?!!t.value:t.value;
+  if(t.classList.contains('pt'))t.classList.toggle('got',toCm(t.value)!=null);refresh(+D.w)}
+ else st[D.k]=t.value;
+ save()});
+app.addEventListener('change',e=>{const t=e.target,D=t.dataset;
+ if(t.tagName=='SELECT')return t.dispatchEvent(new Event('input',{bubbles:true}));
+ if(t.type=='checkbox'&&D.k){if(D.w!=null){st.walls[+D.w][D.k]=t.checked;if(D.k=='usePkg')return render();st.walls.forEach((w,i)=>refresh(i))}else st[D.k]=t.checked;save()}});
 app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
- if(D.go!=null){if(st.s==0&&+D.go>0&&!st.pkg&&!st.s0)return;return go(st.s+ +D.go)}
- if(D.pkg!=null){st.pkg=D.pkg;st.s0=1}
- if(D.t){st.t=D.t;st.h=String(TYPES[D.t].h);if(TYPES[D.t].noDrawer)st.dr='0'}
- if(D.add!=null){const it={t:st.t,w:st.w,h:st.h,q:st.q,hd:st.hd,dr:st.dr};if(calc(it)&&!hErr(it)){st.items.push(it);st.w='';st.q='1';st.dr='0';st.hd=false}}
- if(D.del!=null)st.items.splice(+D.del,1);
- if(D.when)st.when=D.when;
- if(D.clear!=null)st.photo='';
- if(D.send!=null)return send();
- if(D.copy!=null){try{await navigator.clipboard.writeText(st.msg);b.textContent='已複製 ✓'}catch(x){b.textContent='請長按上面文字複製'}return}
- if(D.close!=null){try{liff.closeWindow()}catch(x){}return}
- render()});
-app.addEventListener('input',e=>{const t=e.target;if(t.type=='file'||t.type=='checkbox'||!(t.id in st))return;st[t.id]=t.value;
- if(['w','h','q','dr'].includes(t.id)){const c=calc(st),er=hErr(st);$('est').innerHTML=estHtml(c,er);const a=app.querySelector('[data-add]');if(a)a.disabled=!(c&&!er)}save()});
-app.addEventListener('change',e=>{const t=e.target;
- if(t.type=='checkbox'&&t.id in st){st[t.id]=t.checked;if(t.id=='hd'){$('est').innerHTML=estHtml(calc(st),hErr(st))}save()}
- if(t.id=='file'&&t.files[0]){const fr=new FileReader();fr.onload=()=>{st.photo=fr.result;render()};fr.readAsDataURL(t.files[0])}});
-try{const s=JSON.parse(sessionStorage.getItem('obis')||'null');if(s)st={...st,...s,sent:0,s:Math.min(s.s||0,3)}}catch(e){}
+ if(D.next!=null){
+  if(st.s==2){const er=$('err');if(!allReady()){const k=st.walls.findIndex(w=>!calc(w).ready);er.textContent=`「${st.walls[k].name}」還沒量完，或有紅色提示要處理`;$('wall'+k)?.scrollIntoView({behavior:'smooth'});return}}
+  st.book=false;return go(st.s+1)}
+ if(D.back!=null)return go(st.book&&st.s==3?1:st.s-1);
+ if(D.book!=null){st.book=true;return go(3)}
+ if(D.pkg!=null){st.pkg=D.pkg;st.s0=1;if(!st.pkg)st.walls.forEach(w=>w.usePkg=false)}
+ else if(D.tool){st.tool=D.tool}
+ else if(D.t){const w=st.walls[+D.w];w.t=D.t;w.dh='';if(TYPES[D.t].noDrawer)w.dr='0';if(!TYPES[D.t].pkg)w.usePkg=false}
+ else if(D.ob){const w=st.walls[+D.w],k=w.ob.indexOf(D.ob);k<0?w.ob.push(D.ob):w.ob.splice(k,1)}
+ else if(D.addw!=null){st.walls.push(newWall(st.walls.length+1));render();$('wall'+(st.walls.length-1)).scrollIntoView({behavior:'smooth'});return}
+ else if(D.delw!=null){if(!confirm('刪除「'+st.walls[+D.delw].name+'」？'))return;st.walls.splice(+D.delw,1)}
+ else if(D.when){st.when=D.when}
+ else if(D.send!=null)return send();
+ else if(D.copy!=null){try{await navigator.clipboard.writeText(st.msg);b.textContent='已複製 ✓'}catch(x){b.textContent='請長按上面文字複製'}return}
+ else if(D.close!=null){try{liff.closeWindow()}catch(x){}return}
+ else if(D.again!=null){st.sent=0;st.book=false;return go(2)}
+ else return;
+ const y=window.scrollY;render();window.scrollTo(0,y)});
+
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.walls)&&s.walls.length)st={...st,...s,sent:0,s:Math.min(s.s||0,3)}}catch(e){}
 (async()=>{if(LIFF_ID&&window.liff&&!qs.has('preview')){try{await liff.init({liffId:LIFF_ID});inLine=liff.isInClient();
   if(!liff.isLoggedIn()&&!inLine){liff.login({redirectUri:location.href});return}
   try{who=(await liff.getProfile()).displayName}catch(x){}
